@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Code Analysis - CodeRisk Analyzer</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <h1>CodeRisk Analyzer</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="./index.html">Home</a></li>
+        <li><a href="./index.html#about">About</a></li>
+        <li><a href="./analysis.html" class="active">Analyze Code</a></li>
+        <li><a href="./signup.html">Sign Up</a></li>
+        <li><a href="./login.html" class="login-btn">Login</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Analysis Page Content -->
+  <div class="analysis-container">
+    <div class="analysis-header">
+      <h1>Deep Code Analysis</h1>
+      <p>Paste your code below and let our analyzer identify quality issues and security risks</p>
+    </div>
+
+    <div class="analysis-content">
+      <!-- Left Panel - Code Editor -->
+      <div class="editor-panel">
+        <div class="editor-header">
+          <h3>Code Editor</h3>
+          <div class="editor-controls">
+            <label for="language-select">Language:</label>
+            <select id="language-select">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+              <option value="csharp">C#</option>
+              <option value="php">PHP</option>
+              <option value="ruby">Ruby</option>
+              <option value="go">Go</option>
+              <option value="swift">Swift</option>
+              <option value="kotlin">Kotlin</option>
+            </select>
+            <button id="clear-btn" class="secondary-btn">Clear</button>
+          </div>
+        </div>
+        
+        <textarea id="code-editor" placeholder="Paste your code here..."></textarea>
+        
+        <div class="editor-footer">
+          <button id="analyze-btn" class="analyze-button">
+            <span id="analyze-text">🔍 Analyze Code</span>
+            <span id="analyze-loader" class="loader" style="display: none;"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right Panel - Results -->
+      <div class="results-panel">
+        <div class="results-header">
+          <h3>Analysis Results</h3>
+        </div>
+
+        <div id="results-content" class="results-content">
+          <div class="empty-state">
+            <div class="empty-icon">📊</div>
+            <p>No analysis yet</p>
+            <p class="empty-subtitle">Paste your code and click "Analyze Code" to see results</p>
+          </div>
+        </div>
+
+        <!-- Results will be populated here by JavaScript -->
+        <div id="analysis-results" style="display: none;">
+          <!-- Risk Level -->
+          <div class="result-card risk-card">
+            <h4>Overall Risk Level</h4>
+            <div id="risk-level" class="risk-badge"></div>
+            <p id="risk-description" class="risk-desc"></p>
+          </div>
+
+          <!-- Code Metrics -->
+          <div class="result-card metrics-card">
+            <h4>Code Metrics</h4>
+            <div class="metrics-grid">
+              <div class="metric-item">
+                <span class="metric-label">Lines of Code</span>
+                <span id="loc" class="metric-value">0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Functions</span>
+                <span id="functions" class="metric-value">0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Complexity Score</span>
+                <span id="complexity" class="metric-value">0</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Comment Ratio</span>
+                <span id="comments" class="metric-value">0%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Issues Found -->
+          <div class="result-card issues-card">
+            <h4>Issues Detected</h4>
+            <div id="issues-list" class="issues-list">
+              <!-- Issues will be added dynamically -->
+            </div>
+          </div>
+
+          <!-- Code Quality Score -->
+          <div class="result-card quality-card">
+            <h4>Quality Score</h4>
+            <div class="quality-score">
+              <div class="score-circle">
+                <span id="quality-score">0</span>
+                <span class="score-total">/100</span>
+              </div>
+              <div class="score-bar-container">
+                <div id="score-bar" class="score-bar"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+  <script src="./analyzer.js"></script>
+</body>
+</html>
